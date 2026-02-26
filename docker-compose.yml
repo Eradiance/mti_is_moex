@@ -1,0 +1,82 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mti-postgres
+    environment:
+      POSTGRES_USER: sso
+      POSTGRES_PASSWORD: sso_secret
+      POSTGRES_DB: sso_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sso/migrations/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sso -d sso_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - mti-net
+
+  sso:
+    build:
+      context: ./sso
+      dockerfile: Dockerfile
+    container_name: mti-sso
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=sso
+      - DB_PASSWORD=sso_secret
+      - DB_NAME=sso_db
+      - JWT_SECRET=super_secret_jwt_key_change_in_prod
+      - JWT_TTL_HOURS=24
+      - GRPC_PORT=50051
+      - REST_PORT=8080
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - mti-net
+
+  moex-service:
+    build:
+      context: ./moex-service
+      dockerfile: Dockerfile
+    container_name: mti-moex
+    environment:
+      - SSO_GRPC_HOST=sso
+      - SSO_GRPC_PORT=50051
+      - SERVER_PORT=8081
+    ports:
+      - "8081:8081"
+    depends_on:
+      - sso
+    networks:
+      - mti-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: mti-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - sso
+      - moex-service
+    networks:
+      - mti-net
+
+volumes:
+  postgres_data:
+
+networks:
+  mti-net:
+    driver: bridge

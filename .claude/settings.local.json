@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:iss.moex.com)",
+      "Bash(go version)",
+      "Bash(java --version)",
+      "Bash(node --version)",
+      "Bash(docker --version)",
+      "Bash(docker compose version)",
+      "Bash(git checkout -b feature/project-setup)"
+    ]
+  }
+}

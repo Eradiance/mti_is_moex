@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package sso;
+
+option go_package = "github.com/mti-is-moex/sso/gen/sso";
+option java_multiple_files = true;
+option java_package = "com.mtiismoex.grpc";
+option java_outer_classname = "SsoProto";
+
+service SSO {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc ValidateToken(ValidateTokenRequest) returns (ValidateTokenResponse);
+}
+
+message RegisterRequest {
+  string username = 1;
+  string email    = 2;
+  string password = 3;
+}
+
+message RegisterResponse {
+  int64  user_id = 1;
+  string token   = 2;
+}
+
+message LoginRequest {
+  string email    = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  int64  user_id = 1;
+  string token   = 2;
+}
+
+message ValidateTokenRequest {
+  string token = 1;
+}
+
+message ValidateTokenResponse {
+  bool  valid   = 1;
+  int64 user_id = 2;
+  string email  = 3;
+}
