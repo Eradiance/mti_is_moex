@@ -1,0 +1,17 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+sso:
+  grpc:
+    host: ${SSO_GRPC_HOST:localhost}
+    port: ${SSO_GRPC_PORT:50051}
+
+moex:
+  iss:
+    base-url: https://iss.moex.com/iss
+
+spring:
+  application:
+    name: moex-service
+  codec:
+    max-in-memory-size: 10MB

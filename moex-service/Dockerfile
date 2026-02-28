@@ -1,8 +1,14 @@
 FROM maven:3.9-eclipse-temurin-21 AS builder
 WORKDIR /app
-COPY pom.xml .
+
+# Copy pom.xml for dependency caching
+COPY moex-service/pom.xml .
 RUN mvn dependency:go-offline -q
-COPY src ./src
+
+# Copy source
+COPY moex-service/src ./src
+
+# Build
 RUN mvn package -DskipTests -q
 
 FROM eclipse-temurin:21-jre-alpine

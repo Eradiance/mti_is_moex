@@ -7,7 +7,15 @@
       "Bash(node --version)",
       "Bash(docker --version)",
       "Bash(docker compose version)",
-      "Bash(git checkout -b feature/project-setup)"
+      "Bash(git checkout -b feature/project-setup)",
+      "Bash(git checkout -b feature/sso-service)",
+      "Bash(git add sso/ moex-service/ docker-compose.yml)",
+      "Bash(xargs ls -la)",
+      "Bash(netstat -ano)",
+      "Bash(tasklist /fi \"PID eq 5964\" /fo list)",
+      "Bash(cmd /c \"tasklist /fi \"\"PID eq 5964\"\" /fo list\")",
+      "Bash(cmd /c \"tasklist /fi \"\"PID eq 5964\"\"\")",
+      "Bash(cmd /c \"docker ps -a --format \"\"table {{.Names}}\\\\t{{.Ports}}\\\\t{{.Status}}\"\"\")"
     ]
   }
 }

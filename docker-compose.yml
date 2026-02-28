@@ -23,8 +23,8 @@ services:
 
   sso:
     build:
-      context: ./sso
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: sso/Dockerfile
     container_name: mti-sso
     environment:
       - DB_HOST=postgres
@@ -36,8 +36,13 @@ services:
       - JWT_TTL_HOURS=24
       - GRPC_PORT=50051
       - REST_PORT=8080
+      - SMTP_HOST=smtp.mail.ru
+      - SMTP_PORT=587
+      - SMTP_USERNAME=imatator@mail.ru
+      - SMTP_PASSWORD=1RpkMbCU8wVIw2O1UIcg
+      - SMTP_FROM=imatator@mail.ru
     ports:
-      - "8080:8080"
+      - "8082:8080"
       - "50051:50051"
     depends_on:
       postgres:
@@ -47,8 +52,8 @@ services:
 
   moex-service:
     build:
-      context: ./moex-service
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: moex-service/Dockerfile
     container_name: mti-moex
     environment:
       - SSO_GRPC_HOST=sso
